@@ -1,0 +1,25 @@
+hostname SW2
+!
+interface GigabitEthernet0/1
+ switchport mode access
+ switchport access vlan 30
+ no shutdown
+!
+interface GigabitEthernet0/2
+ switchport mode trunk
+ no shutdown
+!
+vlan 30
+ name SERVER_VLAN
+!
+vlan 40
+ name MGMT_VLAN
+!
+interface Vlan1
+ ip address 192.168.2.2 255.255.255.0
+ no shutdown
+!
+line vty 0 4
+ transport input ssh
+!
+end
